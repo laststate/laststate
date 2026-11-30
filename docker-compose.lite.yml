@@ -1,0 +1,69 @@
+# LastState Lite — stranger first-run: 2 containers, no private submodule,
+# no S3, no metrics stack, no simulator.
+#
+#   git clone https://github.com/laststate/laststate.git
+#   cd laststate
+#   docker compose -f docker-compose.lite.yml up -d
+#
+# Auth is ON. Trace generates a random ingest token and admin password on first
+# boot and writes them to /data/bootstrap-token.txt and /data/bootstrap-admin.txt
+# inside the `trace-data` volume. Read them with:
+#
+#   docker compose -f docker-compose.lite.yml cp trace:/data/bootstrap-admin.txt .
+#   docker compose -f docker-compose.lite.yml cp trace:/data/bootstrap-token.txt .
+#
+# Postgres is internal-only (no published port) and uses trust auth on the
+# private compose network — there is no default password to leak. For any
+# internet-facing use, switch to docker-compose.yml with real secrets.
+
+services:
+  postgres:
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    environment:
+      POSTGRES_USER: laststate
+      POSTGRES_DB: trace
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U laststate -d trace"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  trace:
+    image: ghcr.io/laststate/trace:latest
+    build:
+      context: ./trace
+      dockerfile: Dockerfile
+    environment:
+      TRACE_MODE: all
+      TRACE_QUEUE: postgres
+      TRACE_DATABASE_URL: postgres://laststate@postgres:5432/trace?sslmode=disable
+      TRACE_OBJECT_DIR: /data/objects
+      TRACE_WEB_DIR: /app/web/dist
+      TRACE_BOOTSTRAP: "true"
+      TRACE_BOOTSTRAP_TOKEN: ""
+      TRACE_OPEN_UI: "false"
+      TRACE_ALLOW_PUBLIC_REGISTER: "false"
+      TRACE_ADMIN_EMAIL: admin@laststate.local
+      TRACE_ADMIN_PASSWORD: ""
+      TRACE_ENV: local
+      TRACE_DEPLOYMENT: enterprise
+      TRACE_PUBLIC_URL: http://localhost:8080
+      TRACE_METRICS_ENABLED: "false"
+      # shortcut: object storage is the local filesystem; no S3 endpoint is set.
+      # Upgrade to the full compose for S3/MinIO and multi-node deployments.
+    volumes:
+      - trace-data:/data
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  trace-data:

@@ -1,9 +1,17 @@
 # LastState Platform — one-command distribution
-# Usage:
+# Usage (full dev stack, needs the private billing submodule):
 #   git clone --recurse-submodules https://github.com/laststate/laststate.git
 #   cd laststate
-#   docker compose up -d
-# (without --recurse-submodules: git submodule update --init --recursive)
+#   cp .env.example .env  &&  # set every *_PASSWORD / *_SECRET / *_KEY
+#   docker compose --profile demo up -d
+#
+# Usage (stranger-friendly, 2 containers, no private repo):
+#   git clone https://github.com/laststate/laststate.git
+#   cd laststate
+#   docker compose -f docker-compose.lite.yml up -d
+#
+# Secrets are NEVER hardcoded. Main stack uses ${VAR:?required} for credentials.
+# See docs/FIRST_RUN.md for the generated-secrets first-run procedure.
 #
 # URLs:
 #   UI         → http://localhost:8080
@@ -25,10 +33,10 @@
 services:
   # ─── PostgreSQL ───
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-laststate}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-laststate}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (openssl rand -hex 24)}
       POSTGRES_MULTIPLE_DATABASES: ${POSTGRES_MULTIPLE_DATABASES:-trace,billing}
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -43,11 +51,14 @@ services:
 
   # ─── MinIO (S3-compatible object storage for Trace) ───
   minio:
+    # shortcut: digest not pinned — Docker Hub anonymous inspect is unavailable
+    # in this environment; resolve with `docker buildx imagetools inspect` before
+    # production. See docs/FIRST_RUN.md.
     image: minio/minio:latest
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minio}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minio12345}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in .env}
     ports:
       - "9000:9000"
       - "9001:9001"
@@ -60,19 +71,21 @@ services:
       retries: 20
 
   createbucket:
+    # shortcut: digest not pinned — see minio note above.
     image: minio/mc:latest
     depends_on:
       - minio
     entrypoint: >
       /bin/sh -c "
       sleep 3;
-      mc alias set local http://minio:9000 ${MINIO_ROOT_USER:-minio} ${MINIO_ROOT_PASSWORD:-minio12345};
+      mc alias set local http://minio:9000 ${MINIO_ROOT_USER:-minio} ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in .env};
       mc mb -p local/${MINIO_BUCKET:-trace} || true;
       exit 0;
       "
 
   # ─── Trace — Observability Backend (API + Workers + UI) ───
   trace:
+    # shortcut: no published digest yet (ghcr 401); built from source via `build:`.
     image: ghcr.io/laststate/trace:latest
     build:
       context: ./trace
@@ -84,21 +97,27 @@ services:
       TRACE_OBJECT_DIR: /data/objects
       TRACE_WEB_DIR: /app/web/dist
       TRACE_BOOTSTRAP: "true"
-      TRACE_BOOTSTRAP_TOKEN: ${TRACE_BOOTSTRAP_TOKEN:-lst_ingest_devlocal123.fullsecrettokenforlocaldev1234567890}
-      TRACE_OPEN_UI: "true"
-      TRACE_ALLOW_PUBLIC_REGISTER: "true"
+      # Empty => Trace generates a random ingest token and writes it to
+      # /data/bootstrap-token.txt on first boot. Never ship a fixed token.
+      TRACE_BOOTSTRAP_TOKEN: ${TRACE_BOOTSTRAP_TOKEN:-}
+      TRACE_OPEN_UI: ${TRACE_OPEN_UI:-false}
+      TRACE_ALLOW_PUBLIC_REGISTER: ${TRACE_ALLOW_PUBLIC_REGISTER:-false}
       TRACE_ADMIN_EMAIL: ${TRACE_ADMIN_EMAIL:-admin@laststate.local}
-      TRACE_ADMIN_PASSWORD: ${TRACE_ADMIN_PASSWORD:-admin123}
+      # Empty/weak => Trace generates a random password and writes it to
+      # /data/bootstrap-admin.txt on first boot.
+      TRACE_ADMIN_PASSWORD: ${TRACE_ADMIN_PASSWORD:-}
       TRACE_ENV: ${TRACE_ENV:-local}
-      TRACE_DEPLOYMENT: ${TRACE_DEPLOYMENT:-local}
+      TRACE_DEPLOYMENT: ${TRACE_DEPLOYMENT:-enterprise}
       TRACE_PUBLIC_URL: ${TRACE_PUBLIC_URL:-http://localhost:8080}
       TRACE_S3_ENDPOINT: ${TRACE_S3_ENDPOINT:-http://minio:9000}
       TRACE_S3_BUCKET: ${TRACE_S3_BUCKET:-trace}
       TRACE_S3_REGION: ${TRACE_S3_REGION:-us-east-1}
       TRACE_S3_ACCESS_KEY: ${TRACE_S3_ACCESS_KEY:-minio}
-      TRACE_S3_SECRET_KEY: ${TRACE_S3_SECRET_KEY:-minio12345}
-      TRACE_JWT_SECRET: ${TRACE_JWT_SECRET:-super-secret-jwt-key-for-local-dev-only-32chars!!}
-      TRACE_SECRETS_KEY: ${TRACE_SECRETS_KEY:-changeme-secrets-key-32chars-for-local!!!}
+      TRACE_S3_SECRET_KEY: ${TRACE_S3_SECRET_KEY:?set TRACE_S3_SECRET_KEY in .env}
+      # Set both in .env with `openssl rand -hex 32`. Empty disables the
+      # placeholder-secret path; production validation rejects dev values.
+      TRACE_JWT_SECRET: ${TRACE_JWT_SECRET:-}
+      TRACE_SECRETS_KEY: ${TRACE_SECRETS_KEY:-}
       TRACE_LOG_LEVEL: "debug"
       TRACE_ENABLE_RETENTION: "true"
       TRACE_RETENTION_DAYS: "90"
@@ -132,6 +151,7 @@ services:
 
   # ─── Relay — Offline-first Gateway ───
   relay:
+    # shortcut: no published digest yet (ghcr 401); built from source via `build:`.
     image: ghcr.io/laststate/relay:latest
     build:
       context: ./relay
@@ -139,9 +159,9 @@ services:
     environment:
       RELAY_DATA_DIR: ${RELAY_DATA_DIR:-/var/lib/laststate}
       RELAY_LOG_LEVEL: ${RELAY_LOG_LEVEL:-debug}
-      LASTSTATE_INGEST_TOKEN: ${LASTSTATE_INGEST_TOKEN:-dev-ingest-token-12345}
-      LASTSTATE_ADMIN_TOKEN: ${LASTSTATE_ADMIN_TOKEN:-dev-admin-token-12345}
-      LASTSTATE_COMPANY_TOKEN: ${LASTSTATE_COMPANY_TOKEN:-lst_ingest_devlocal123.fullsecrettokenforlocaldev1234567890}
+      LASTSTATE_INGEST_TOKEN: ${LASTSTATE_INGEST_TOKEN:?set LASTSTATE_INGEST_TOKEN in .env}
+      LASTSTATE_ADMIN_TOKEN: ${LASTSTATE_ADMIN_TOKEN:?set LASTSTATE_ADMIN_TOKEN in .env}
+      LASTSTATE_COMPANY_TOKEN: ${LASTSTATE_COMPANY_TOKEN:?set LASTSTATE_COMPANY_TOKEN in .env}
       # Billing realtime (relay → billing-service usage, cached tier).
       BILLING_URL: ${BILLING_URL:-http://billing:8080}
       BILLING_API_KEY: ${BILLING_API_KEY:-}
@@ -161,6 +181,10 @@ services:
 
   # ─── Billing Service ───
   billing:
+    # Optional: the private billing-service submodule is not needed for a
+    # stranger first-run. Enable with `--profile billing`.
+    # shortcut: no digest yet — no ghcr.io/laststate packages are published.
+    profiles: ["billing"]
     image: ghcr.io/laststate/billing-service:latest
     build:
       context: ./billing-service
@@ -168,14 +192,14 @@ services:
     environment:
       DB_URL: ${DB_URL:-postgres://laststate:laststate@postgres:5432/billing?sslmode=disable}
       TRACE_URL: ${TRACE_URL:-http://trace:8080}
-      STRIPE_KEY: ${STRIPE_KEY:-sk_test_fake_stripe_key_for_local_dev_only}
-      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-whsec_fake_local_dev_only}
-      MP_KEY: ${MP_KEY:-APP_USR_fake_mercado_pago_key_for_local_dev}
-      MP_WEBHOOK_SECRET: ${MP_WEBHOOK_SECRET:-fake_mp_webhook_secret_local_dev}
-      CRYPTO_KEY: ${CRYPTO_KEY:-fake_crypto_key_for_local_dev}
-      CRYPTO_WEBHOOK_SECRET: ${CRYPTO_WEBHOOK_SECRET:-fake_crypto_webhook_secret_local_dev}
-      NOWPAYMENTS_KEY: ${NOWPAYMENTS_KEY:-fake_nowpayments_key_for_local_dev}
-      NOWPAYMENTS_IPN_SECRET: ${NOWPAYMENTS_IPN_SECRET:-fake_nowpayments_ipn_secret_local_dev}
+      STRIPE_KEY: ${STRIPE_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      MP_KEY: ${MP_KEY:-}
+      MP_WEBHOOK_SECRET: ${MP_WEBHOOK_SECRET:-}
+      CRYPTO_KEY: ${CRYPTO_KEY:-}
+      CRYPTO_WEBHOOK_SECRET: ${CRYPTO_WEBHOOK_SECRET:-}
+      NOWPAYMENTS_KEY: ${NOWPAYMENTS_KEY:-}
+      NOWPAYMENTS_IPN_SECRET: ${NOWPAYMENTS_IPN_SECRET:-}
       BILLING_LOG_LEVEL: ${BILLING_LOG_LEVEL:-debug}
       BILLING_PORT: ${BILLING_PORT:-8080}
       # Shared HMAC for trace admin API + v2 webhook receivers.
@@ -189,13 +213,16 @@ services:
 
   # ─── LEP Fleet Simulator — turns the whole platform on, end to end ───
   simulator:
+    # Demo-only: use --profile demo. Not part of a normal first-run.
+    # shortcut: no digest yet — build from source until images are published.
+    profiles: ["demo"]
     image: ghcr.io/laststate/simulator:latest
     build:
       context: ./simulator
       dockerfile: Dockerfile
     environment:
       RELAY_URL: ${RELAY_URL:-http://relay:8384}
-      RELAY_TOKEN: ${RELAY_TOKEN:-dev-ingest-token-12345}
+      RELAY_TOKEN: ${LASTSTATE_INGEST_TOKEN:?set LASTSTATE_INGEST_TOKEN in .env}
       SIM_TCP_ADDR: ${SIM_TCP_ADDR:-relay:8385}
       SIM_UDP_ADDR: ${SIM_UDP_ADDR:-relay:8386}
       SIMULATOR_RATE: ${SIMULATOR_RATE:-4}
@@ -216,7 +243,7 @@ services:
 
   # ─── Prometheus (metrics) ───
   prometheus:
-    image: prom/prometheus:v2.53.0
+    image: prom/prometheus:v2.53.0@sha256:075b1ba2c4ebb04bc3a6ab86c06ec8d8099f8fda1c96ef6d104d9bb1def1d8bc
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
       - '--storage.tsdb.path=/prometheus'
@@ -231,14 +258,13 @@ services:
     depends_on:
       - trace
       - relay
-      - billing
 
   # ─── Grafana (dashboards) ───
   grafana:
-    image: grafana/grafana:11.1.0
+    image: grafana/grafana:11.1.0@sha256:079600c9517b678c10cda6006b4487d3174512fd4c6cface37df7822756ed7a5
     environment:
       GF_SECURITY_ADMIN_USER: ${GF_SECURITY_ADMIN_USER:-admin}
-      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD:?set GF_SECURITY_ADMIN_PASSWORD in .env}
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_INSTALL_PLUGINS: ""
     volumes:
