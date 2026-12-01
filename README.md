@@ -73,6 +73,31 @@ bash scripts/smoke.sh           # Linux / macOS
 pwsh -File scripts/smoke.ps1    # Windows
 ```
 
+Pull requests and pushes to `main` also build the pinned component images and
+run this smoke test in an isolated Docker Compose project. It checks successful
+HTTP responses and waits for Trace's ingest counter to confirm simulator
+traffic traversed Relay. It is not a substitute for Latch hardware
+qualification or Relay durability gates.
+
+## Release readiness
+
+The Compose check proves only that the pinned software stack starts and
+simulated events reach Trace. A production release still depends on evidence
+that cannot be inferred from this smoke test:
+
+- Physical-board qualification, including the open STM32 and brownout runs:
+  [Latch limitations](https://github.com/laststate/latch/blob/prod/docs/known-limitations.md)
+  and [Latch HIL matrix](https://github.com/laststate/latch/blob/prod/hil/qualification-matrix.json).
+- Relay protocol freeze, power-loss soak, end-to-end volume test, HIL, and
+  external review: [Relay v1 release gate](https://github.com/laststate/relay/blob/main/docs/v1-release-gate.md).
+- Live payment configuration, durable lead-form sinks, legal details, and the
+  first paid pilot: the Billing go-live checklist (`billing-service/docs/GOLIVE.md`
+  in the pinned billing-service submodule — that repository is not publicly
+  browsable, so the path is given rather than a link).
+
+Do not treat passing container or host tests as physical qualification,
+security certification, or proof of a live commercial payment flow.
+
 > [!TIP]
 > The first boot takes several minutes. Trace builds its web UI (`npm ci`
 > plus the Vite build) inside Docker on first run. Wait until

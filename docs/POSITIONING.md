@@ -1,64 +1,64 @@
-# LastState — posicionamento e árvore de SKUs
+# LastState — positioning and SKU tree
 
-**Decisão 2026-11-30 (aprovada nesta execução).** Esta é a fonte autoritativa da
-árvore comercial. Substitui a frase antiga em `protocol/FREEZE.md` que dizia que
-Relay/Trace são "referência, não SKUs".
+**Decision 2026-11-30 (approved in this run).** This is the authoritative source
+of the commercial tree. It replaces the old wording in `protocol/FREEZE.md` that
+said Relay/Trace are "reference, not SKUs".
 
 ## One-liner
 
-> Caixa-preta verificável e vendor-neutral para frotas embarcadas — do HardFault
-> à linha de código, offline ou na nuvem.
+> Verifiable, vendor-neutral black box for embedded fleets — from the HardFault
+> to the line of code, offline or in the cloud.
 
 ## ICP
 
-Frotas reguladas e/ou offline: drones/BVLOS, energia, industrial, médico.
-Comprador: líder de firmware ou de confiabilidade que precisa de **evidência
-verificável** e não pode depender de um vendor único.
+Regulated and/or offline fleets: drones/BVLOS, energy, industrial, medical.
+Buyer: a firmware or reliability lead who needs **verifiable evidence** and
+cannot rely on a single vendor.
 
-## Árvore de SKUs
+## SKU tree
 
-| SKU | Modelo | Papel | Licença |
-|-----|--------|-------|---------|
-| **Latch** | open funnel, gratuito para sempre | runtime de captura no dispositivo | Apache-2.0 |
-| **Relay** | open funnel, gratuito para sempre | gateway / spool durável | Apache-2.0 |
-| **LEP** | padrão aberto | contrato de fio entre device, gateway e cloud | especificação aberta |
-| **CLI** | open funnel, gratuito para sempre | ferramenta de developers | Apache-2.0 |
-| **Simulator** | open funnel, gratuito para sempre | avaliação sem hardware | Apache-2.0 |
-| **Trace Cloud** | **produto de receita** | backend gerenciado, multitenant, SSO, retenção | managed (contrato) |
-| **Trace EE self-host** | **licença comercial paga** | mesmas features enterprise, on-prem | licença comercial (evita AGPL) |
-| **Serviços** | receita inicial | bring-up, HIL, redteam, pilotos | rate card por engagement |
+| SKU | Model | Role | License |
+|-----|-------|------|---------|
+| **Latch** | open funnel, free forever | on-device capture runtime | Apache-2.0 |
+| **Relay** | open funnel, free forever | gateway / durable spool | Apache-2.0 |
+| **LEP** | open standard | wire contract between device, gateway, and cloud | open specification |
+| **CLI** | open funnel, free forever | developer tool | Apache-2.0 |
+| **Simulator** | open funnel, free forever | hardware-free evaluation | Apache-2.0 |
+| **Trace Cloud** | **revenue product** | managed, multi-tenant backend, SSO, retention | managed (contract) |
+| **Trace EE self-host** | **paid commercial license** | same enterprise features, on-prem | commercial license (avoids AGPL) |
+| **Services** | initial revenue | bring-up, HIL, redteam, pilots | rate card per engagement |
 
-**Consequências explícitas:**
+**Explicit consequences:**
 
-- LEP é **moat de ecossistema**, não SKU. Não se cobra pelo protocolo.
-- Relay e Trace **são produto**, não apenas implementação de referência.
-- O funnel aberto (Latch/Relay/LEP/CLI/Simulator) é gratuito **para sempre**:
-  é o compromisso público contra rug-pull (ver risco M3).
-- CE (AGPL) permanece auto-hospedável; features enterprise (SSO/SAML/OIDC,
-  audit log, retenção, multitenancy, quotas) são o limite pago — ver
-  `O5` no ledger interno para o gate de licença.
-- Serviços entram cedo porque não exigem produto 1.0 nem escala.
+- LEP is an **ecosystem moat**, not a SKU. The protocol is not billed.
+- Relay and Trace **are products**, not just reference implementations.
+- The open funnel (Latch/Relay/LEP/CLI/Simulator) is free **forever**:
+  it's the public commitment against rug-pulls (see risk M3).
+- CE (AGPL) stays self-hostable; enterprise features (SSO/SAML/OIDC,
+  audit log, retention, multitenancy, quotas) are the paid boundary — see
+  `O5` in the internal ledger for the license gate.
+- Services come in early because they require neither product 1.0 nor scale.
 
-## Preço (âncora)
+## Price (anchor)
 
-- Device: **$0.10–0.25 por dispositivo/mês** (ancorado no mercado de
-  observability de firmware).
-- Free tier: funnel aberto, sem quota de ingresso no CE local.
-- Trace EE: por contrato.
-- Serviços: rate card público.
+- Device: **$0.10–0.25 per device/month** (anchored to the firmware
+  observability market).
+- Free tier: open funnel, no admission quota on local CE.
+- Trace EE: by contract.
+- Services: public rate card.
 
-**Vantagem de unit economics a quantificar:** o envelope LEP é compacto, então
-o custo de storage/ingest por falha é menor que um coredump pesado. Publicar o
-número assim que houver medição real (não estimativa).
+**Unit-economics advantage to quantify:** the LEP envelope is compact, so
+storage/ingest cost per failure is lower than a heavy coredump. Publish the
+number once real measurement exists (not an estimate).
 
-## Mensagem de confiança
+## Trust message
 
-Não competir em "observability genérico" (Nordic/Memfault). Competir em
-**neutralidade + evidência verificável**: protocolo aberto, self-host, export,
-escrow e LTS. Isso também responde ao risco de vendor-viability (ex.: IoT Core).
+Don't compete on "generic observability" (Nordic/Memfault). Compete on
+**neutrality + verifiable evidence**: open protocol, self-host, export,
+escrow, and LTS. This also answers the vendor-viability risk (e.g. IoT Core).
 
 ---
 
-_Nota: `laststate/README.md` tinha alterações locais não commitadas no momento
-desta decisão; a propagação completa do texto para esse arquivo fica pendente
-até que o WIP seja commitado. Os demais docs já foram atualizados._
+_Note: `laststate/README.md` had uncommitted local changes at the time
+of this decision; full propagation of the text to that file is pending
+until the WIP is committed. All other docs were already updated._
