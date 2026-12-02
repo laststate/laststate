@@ -23,7 +23,17 @@ jobs:
       - name: Check out pinned components
         uses: actions/checkout@v4
         with:
-          submodules: recursive
+          # billing-service is private and profile-gated; the Actions
+          # GITHUB_TOKEN cannot read it. CI boots only public components,
+          # so initialize those explicitly instead of every gitlink.
+          submodules: false
+
+      - name: Initialize public pinned components
+        shell: bash
+        run: |
+          set -euo pipefail
+          git submodule update --init --recursive relay trace simulator
+          git submodule status
 
       - name: Validate Compose configuration
         run: docker compose config --quiet
