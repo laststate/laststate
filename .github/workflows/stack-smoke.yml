@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 45
     env:
       COMPOSE_PROJECT_NAME: laststate-ci-${{ github.run_id }}-${{ github.run_attempt }}
+      # Use RustFS only for this disposable smoke stack; deployment config is unchanged.
+      COMPOSE_FILE: docker-compose.yml:docker-compose.ci.yml
       # CI-only fake values for the ${VAR:?...} compose interpolations.
       # Never use these in a real deploy; no real credentials belong here.
       POSTGRES_PASSWORD: ci-test-postgres-password
