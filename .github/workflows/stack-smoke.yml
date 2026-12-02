@@ -25,6 +25,8 @@ jobs:
       # Never use these in a real deploy; no real credentials belong here.
       POSTGRES_PASSWORD: ci-test-postgres-password
       TRACE_DATABASE_URL: postgres://laststate:ci-test-postgres-password@postgres:5432/trace?sslmode=disable
+      # Match Trace's bootstrap token with the Relay destination credential.
+      TRACE_BOOTSTRAP_TOKEN: ci-test-company-token
       MINIO_ROOT_PASSWORD: ci-test-minio-password
       TRACE_S3_SECRET_KEY: ci-test-minio-password
       LASTSTATE_INGEST_TOKEN: ci-test-ingest-token
