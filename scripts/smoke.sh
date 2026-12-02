@@ -33,7 +33,7 @@ check "trace-ui"        "http://localhost:8080/" ""
 # The admin API only routes /v1/*; "/" is admin-token protected and answers 401.
 # /v1/health is the unauthenticated liveness route.
 check "relay-admin"     "http://localhost:8383/v1/health" ""
-check "grafana"         "http://localhost:3000/api/health" "ok"
+check "grafana"         "http://localhost:3001/api/health" "ok"
 check "prometheus"      "http://localhost:9090/-/healthy" "Prometheus"
 check "relay-metrics"   "http://localhost:9467/metrics" ""
 check "simulator-metrics" "http://localhost:9468/metrics" ""

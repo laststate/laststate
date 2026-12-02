@@ -22,18 +22,13 @@ function create_user_and_database() {
     if command -v openssl >/dev/null 2>&1; then
         db_password=$(openssl rand -hex 16)
     else
-        db_password=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32)
+        db_password=$(od -An -N16 -tx1 /dev/urandom | tr -d '[:space:]')
     fi
     # Use psql variables + format() with %I/%L to safely quote identifiers/literals
     psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" \
         -v db="$database" -v pwd="$db_password" <<-'EOSQL'
-        DO $$
-        BEGIN
-            IF NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = :'db') THEN
-                EXECUTE format('CREATE USER %I WITH PASSWORD %L', :'db', :'pwd');
-            END IF;
-        END
-        $$;
+        SELECT format('CREATE USER %I WITH PASSWORD %L', :'db', :'pwd')
+        WHERE NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = :'db') \gexec
         SELECT format('CREATE DATABASE %I OWNER %I', :'db', :'db')
         WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = :'db') \gexec
         GRANT ALL PRIVILEGES ON DATABASE :"db" TO :"db";

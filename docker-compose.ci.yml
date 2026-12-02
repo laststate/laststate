@@ -1,0 +1,49 @@
+# CI-only S3 backend for the ephemeral stack smoke test. MinIO's upstream
+# community container images are no longer publicly pullable.
+services:
+  rustfs-volume-permission:
+    image: alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+    network_mode: none
+    volumes:
+      - miniodata:/data
+    command: ["sh", "-ec", "chown -R 10001:10001 /data"]
+    restart: "no"
+
+  minio:
+    image: rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c
+    command: null
+    depends_on:
+      rustfs-volume-permission:
+        condition: service_completed_successfully
+    environment:
+      MINIO_ROOT_USER: null
+      MINIO_ROOT_PASSWORD: null
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ADDRESS: 0.0.0.0:9001
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ACCESS_KEY: ${MINIO_ROOT_USER:-minio}
+      RUSTFS_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS --max-time 5 http://127.0.0.1:9000/health/ready"]
+
+  createbucket:
+    image: amazon/aws-cli:2.43.1@sha256:2de590534d04800079d89d571cd7721f7e4b17112e8775e4f7f1fc68609de6cc
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        if ! aws --endpoint-url http://minio:9000 s3api head-bucket --bucket "$${MINIO_BUCKET}" >/dev/null 2>&1; then
+          aws --endpoint-url http://minio:9000 s3api create-bucket --bucket "$${MINIO_BUCKET}"
+        fi
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-minio}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD in .env}
+      AWS_DEFAULT_REGION: ${TRACE_S3_REGION:-us-east-1}
+      AWS_EC2_METADATA_DISABLED: "true"
+      MINIO_BUCKET: ${MINIO_BUCKET:-trace}
+
+volumes:
+  miniodata:

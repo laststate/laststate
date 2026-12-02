@@ -4,7 +4,7 @@ $checks = @(
   # The admin API only routes /v1/*; "/" is admin-token protected and answers 401.
   # /v1/health is the unauthenticated liveness route.
   @{ Name = "relay-admin";       Url = "http://localhost:8383/v1/health" },
-  @{ Name = "grafana";           Url = "http://localhost:3000/api/health"; Expect = "ok" },
+  @{ Name = "grafana";           Url = "http://localhost:3001/api/health"; Expect = "ok" },
   @{ Name = "prometheus";        Url = "http://localhost:9090/-/healthy"; Expect = "Prometheus" },
   @{ Name = "relay-metrics";     Url = "http://localhost:9467/metrics" },
   @{ Name = "simulator-metrics"; Url = "http://localhost:9468/metrics" }
