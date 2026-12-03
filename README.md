@@ -3,17 +3,19 @@
 Self-hosted LastState stack. One repository, one command, no account.
 
 ```bash
-git clone --recurse-submodules https://github.com/laststate/laststate.git
+git clone https://github.com/laststate/laststate.git
 cd laststate
-docker compose up -d
+git submodule update --init trace
+docker compose -f docker-compose.lite.yml up -d
 ```
 
 > [!NOTE]
-> `--recurse-submodules` matters. `trace`, `relay`, `billing-service` and
-> `simulator` are submodules, not copies. A plain `git clone` leaves those
-> directories empty and `docker compose up` fails on the missing build
-> contexts. If you already cloned without the flag, run
-> `git submodule update --init --recursive` instead of cloning again.
+> The Lite compose is the public first-run path: it needs only the public
+> `trace` submodule and does **not** require the private `billing-service`.
+> The full `docker-compose.yml` starts billing, S3, metrics and the simulator
+> and requires access to the private `billing-service` submodule. Do not use
+> `git clone --recurse-submodules` on a public checkout — it tries to fetch
+> that private repository and fails.
 
 | Service    | URL                   | Credentials  |
 |------------|-----------------------|--------------|

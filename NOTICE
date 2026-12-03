@@ -1,0 +1,23 @@
+LastState stack (compose repository)
+Copyright 2026 LastState
+
+This repository's own files (Compose files, scripts, configuration and
+documentation) are licensed under the Apache License 2.0 (see LICENSE).
+
+The stack is assembled from separate components with their own licenses:
+
+  trace/             AGPL-3.0        see trace/LICENSE
+  relay/             Apache-2.0      see relay/LICENSE.md
+  simulator/         Apache-2.0      see the simulator repository
+  latch/             Apache-2.0      see latch/LICENSE
+  protocol/          Apache-2.0      see protocol/LICENSE
+  billing-service/   Proprietary     private submodule, separate EULA
+
+The proprietary `billing-service` submodule is NOT licensed by this file and
+is not available to public clones. The public first-run path is
+`docker-compose.lite.yml`, which does not require it.
+
+The commercial Trace alternative is summarised in the workspace-level
+`COMMERCIAL_LICENSE.md` and `LICENSING.md`; it does not relicense the edge
+stack. Those summaries are not legal advice — binding terms are in the signed
+agreement.

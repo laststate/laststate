@@ -26,12 +26,11 @@ This is the buyer-facing answer to "which versions work together?".
 4. Version numbers in this table are read from the checked-in version sources
    named in the table. Update this file in the same change that bumps any of them.
 
-## Known drift (tracked, not yet reconciled)
+## Reconciled references
 
-- `protocol/spec/compatibility.md` currently says v2 is "the default for new
-  producers", but no producer in this tree emits v2. This document is the
-  authority for what ships; the protocol spec text needs reconciliation in a
-  separate spec change. Do not treat the two as agreeing today.
-- `protocol/FREEZE.md` states LEP is a reference contract and Relay/Trace are
-  not SKUs. The commercial SKU tree now lives in `docs/POSITIONING.md`; that
-  statement is being superseded there.
+- `protocol/spec/compatibility.md` now marks v1 as the product wire and v2 as
+  a frozen reference, with no "default for new producers" claim. This document
+  remains the authority for what ships.
+- `protocol/FREEZE.md` is titled "Frozen reference" and no longer claims that
+  Relay/Trace are not products. The commercial SKU tree lives in
+  `docs/POSITIONING.md`.
