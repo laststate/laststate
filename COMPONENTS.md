@@ -6,7 +6,7 @@ booted and smoke-tested against.
 
 | Component       | Upstream                                        | Revision                                 | Describe      |
 |-----------------|-------------------------------------------------|------------------------------------------|---------------|
-| trace           | https://github.com/laststate/trace.git          | `32456247f02beae0f8513e9e2aef72600d320c54` | v0.9.0-41-g3245624 |
+| trace           | https://github.com/laststate/trace.git          | `e6048fe83862eede3cadec305dab0936391f0494` | v0.9.0-42-ge6048fe |
 | relay           | https://github.com/laststate/relay.git          | `60f66b9215cc3b1009219803cda15de4b0496b99` | v0.5.0-14-g60f66b9 |
 | billing-service | https://github.com/laststate/billing-service.git| `31e371bf13fc882163d5f133199357d101593e27` | v0.2.0-10-g31e371b |
 | simulator       | https://github.com/laststate/simulator.git      | `42cb2ac982a8660de2158f835cbe03819a6935d5` | v0.1.0-7-g42cb2ac  |

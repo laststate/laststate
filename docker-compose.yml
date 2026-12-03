@@ -191,7 +191,7 @@ services:
       context: ./billing-service
       dockerfile: Dockerfile
     environment:
-      DB_URL: ${DB_URL:-postgres://laststate:laststate@postgres:5432/billing?sslmode=disable}
+      DB_URL: ${DB_URL:-postgres://${POSTGRES_USER:-laststate}:${POSTGRES_PASSWORD}@postgres:5432/billing?sslmode=disable}
       TRACE_URL: ${TRACE_URL:-http://trace:8080}
       STRIPE_KEY: ${STRIPE_KEY:-}
       STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
