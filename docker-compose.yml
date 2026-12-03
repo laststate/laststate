@@ -19,10 +19,11 @@
 #   grafana    → http://localhost:3001  (admin/admin)
 #   prometheus → http://localhost:9090
 #
-# Secrets: NEVER hard-code production values here. All secrets use
-# ${VAR:-dev_default} and are overridden by .env (see .env.example).
-# In production inject via Vault/SSM/Doppler. Generate with:
-#   openssl rand -hex 32  /  openssl rand -base64 32
+# Secrets: NEVER hard-code production values here. Required credentials use
+# ${VAR:?...}; optional ones default empty; everything is overridden by .env
+# (see .env.example). In production inject via Vault/SSM/Doppler. Generate
+# secrets with `openssl rand -hex 32`. The stranger-friendly public path is
+# `docker-compose.lite.yml`, which needs no .env.
 #
 # Component sources are git submodules under ./trace, ./relay,
 # ./billing-service, ./simulator (see COMPONENTS.md for pins).
@@ -93,7 +94,7 @@ services:
     environment:
       TRACE_MODE: ${TRACE_MODE:-all}
       TRACE_QUEUE: ${TRACE_QUEUE:-postgres}
-      TRACE_DATABASE_URL: ${TRACE_DATABASE_URL:-postgres://laststate:laststate@postgres:5432/trace?sslmode=disable}
+      TRACE_DATABASE_URL: ${TRACE_DATABASE_URL:-postgres://${POSTGRES_USER:-laststate}:${POSTGRES_PASSWORD}@postgres:5432/trace?sslmode=disable}
       TRACE_OBJECT_DIR: /data/objects
       TRACE_WEB_DIR: /app/web/dist
       TRACE_BOOTSTRAP: "true"
@@ -106,7 +107,7 @@ services:
       # Empty/weak => Trace generates a random password and writes it to
       # /data/bootstrap-admin.txt on first boot.
       TRACE_ADMIN_PASSWORD: ${TRACE_ADMIN_PASSWORD:-}
-      TRACE_ENV: ${TRACE_ENV:-local}
+      TRACE_ENV: ${TRACE_ENV:-production}
       TRACE_DEPLOYMENT: ${TRACE_DEPLOYMENT:-enterprise}
       TRACE_PUBLIC_URL: ${TRACE_PUBLIC_URL:-http://localhost:8080}
       TRACE_S3_ENDPOINT: ${TRACE_S3_ENDPOINT:-http://minio:9000}
@@ -114,17 +115,17 @@ services:
       TRACE_S3_REGION: ${TRACE_S3_REGION:-us-east-1}
       TRACE_S3_ACCESS_KEY: ${TRACE_S3_ACCESS_KEY:-minio}
       TRACE_S3_SECRET_KEY: ${TRACE_S3_SECRET_KEY:?set TRACE_S3_SECRET_KEY in .env}
-      # Set both in .env with `openssl rand -hex 32`. Empty disables the
-      # placeholder-secret path; production validation rejects dev values.
+      # Set both in .env with `openssl rand -hex 32`. Empty secrets key is
+      # rejected in managed/production mode.
       TRACE_JWT_SECRET: ${TRACE_JWT_SECRET:-}
-      TRACE_SECRETS_KEY: ${TRACE_SECRETS_KEY:-}
+      TRACE_SECRETS_KEY: ${TRACE_SECRETS_KEY:?set TRACE_SECRETS_KEY in .env (openssl rand -hex 32)}
       TRACE_LOG_LEVEL: "debug"
       TRACE_ENABLE_RETENTION: "true"
       TRACE_RETENTION_DAYS: "90"
       TRACE_RATE_LIMIT_PER_MIN: "600"
       TRACE_RATE_LIMIT_PER_IP: "64"
       CHAOS_ENABLED: "false"
-      PUBLIC_CRASH_API: "true"
+      PUBLIC_CRASH_API: "false"
       PUBLIC_API_RATE_LIMIT: "100"
       SOUNDBOARD_ENABLED: "true"
       SOUNDBOARD_VOLUME: "50"

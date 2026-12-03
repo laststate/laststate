@@ -5,7 +5,9 @@ Two paths. Pick by whether you have the private `billing-service` submodule.
 ## A. Stranger path — Lite (2 containers)
 
 No credentials, no private repo, no MinIO, no Prometheus/Grafana, no simulator.
-Auth is **on**; the only exposed port is `127.0.0.1:8080`.
+Lite is explicit **local single-operator mode** (`TRACE_DEPLOYMENT=local`,
+`TRACE_ENV=local`), not a hidden enterprise/production deployment; the only
+exposed port is `127.0.0.1:8080`.
 
 ```sh
 git clone https://github.com/laststate/laststate.git

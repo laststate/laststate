@@ -41,10 +41,11 @@ cannot rely on a single vendor.
 
 ## Price (anchor)
 
-- Device: **$0.10–0.25 per device/month** (anchored to the firmware
-  observability market).
+- Public catalog source: `billing-service/docs/PRICING.md`. Managed Trace
+  is **$499 (Pilot) / $1,999 (Fleet) / $7,999 (Enterprise) per month**; keep
+  the site, `llms.txt`, Trace API and billing-service reading one source.
 - Free tier: open funnel, no admission quota on local CE.
-- Trace EE: by contract.
+- Trace EE / managed operations can also be quoted per contract.
 - Services: public rate card.
 
 **Unit-economics advantage to quantify:** the LEP envelope is compact, so

@@ -5,9 +5,11 @@
 #   cd laststate
 #   docker compose -f docker-compose.lite.yml up -d
 #
-# Auth is ON. Trace generates a random ingest token and admin password on first
-# boot and writes them to /data/bootstrap-token.txt and /data/bootstrap-admin.txt
-# inside the `trace-data` volume. Read them with:
+# Local single-operator mode (TRACE_DEPLOYMENT=local). Trace generates a random
+# ingest token and admin password on first boot and writes them to
+# /data/bootstrap-token.txt and /data/bootstrap-admin.txt inside the
+# `trace-data` volume. The port is bound to 127.0.0.1. Read the generated
+# credentials with:
 #
 #   docker compose -f docker-compose.lite.yml cp trace:/data/bootstrap-admin.txt .
 #   docker compose -f docker-compose.lite.yml cp trace:/data/bootstrap-token.txt .
@@ -50,7 +52,7 @@ services:
       TRACE_ADMIN_EMAIL: admin@laststate.local
       TRACE_ADMIN_PASSWORD: ""
       TRACE_ENV: local
-      TRACE_DEPLOYMENT: enterprise
+      TRACE_DEPLOYMENT: local
       TRACE_PUBLIC_URL: http://localhost:8080
       TRACE_METRICS_ENABLED: "false"
       # shortcut: object storage is the local filesystem; no S3 endpoint is set.

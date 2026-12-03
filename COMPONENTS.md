@@ -6,10 +6,10 @@ booted and smoke-tested against.
 
 | Component       | Upstream                                        | Revision                                 | Describe      |
 |-----------------|-------------------------------------------------|------------------------------------------|---------------|
-| trace           | https://github.com/laststate/trace.git          | `953e76d379412236e2c8e773118b533fc857af5e` | v0.9.0-5      |
-| relay           | https://github.com/laststate/relay.git          | `2bc57504bd78c268f25ad8a3f216e9cf93225889` | v0.5.0-8      |
-| billing-service | https://github.com/laststate/billing-service.git| `00280f8f5f38ecc4f754609f06ebe0e3d8035a70` | v0.2.0-7      |
-| simulator       | https://github.com/laststate/simulator.git      | `7041a205156418b8f16ce534bf8c08b2de8f026c` | v0.1.0-4      |
+| trace           | https://github.com/laststate/trace.git          | `258e36914bda5adb5c4e0143f108230adaba42ab` | v0.9.0-40-g258e369 |
+| relay           | https://github.com/laststate/relay.git          | `60f66b9215cc3b1009219803cda15de4b0496b99` | v0.5.0-14-g60f66b9 |
+| billing-service | https://github.com/laststate/billing-service.git| `31e371bf13fc882163d5f133199357d101593e27` | v0.2.0-10-g31e371b |
+| simulator       | https://github.com/laststate/simulator.git      | `42cb2ac982a8660de2158f835cbe03819a6935d5` | v0.1.0-7-g42cb2ac  |
 
 Verify with `git submodule status`. To move to newer upstream work, run
 `scripts/update.sh` (or `scripts/update.ps1`), boot the stack, run the smoke
