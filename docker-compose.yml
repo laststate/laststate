@@ -1,5 +1,6 @@
 # LastState Platform — one-command distribution
-# Usage (full dev stack, needs the private billing submodule):
+# (full stack = production/enterprise; `docker-compose.lite.yml` is explicit local mode)
+# Usage (full stack, needs the private billing submodule; `${TRACE_ENV:-production}` / `${TRACE_DEPLOYMENT:-enterprise}` defaults):
 #   git clone --recurse-submodules https://github.com/laststate/laststate.git
 #   cd laststate
 #   cp .env.example .env  &&  # set every *_PASSWORD / *_SECRET / *_KEY
