@@ -41,6 +41,7 @@ jobs:
         with:
           results_file: results.sarif
           results_format: sarif
+          repo_token: ${{ secrets.GH_TOKEN }}
           # LOCAL-only scaffolding: do not publish to scorecard.dev from here.
           publish_results: false
 
