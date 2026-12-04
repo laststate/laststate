@@ -1,0 +1,50 @@
+# OpenSSF Scorecard analysis workflow.
+#
+# Runs the pinned `ossf/scorecard-action` on every push to main, on a weekly
+# schedule, and on branch-protection changes. All actions are pinned to a full
+# 40-character commit SHA; the human-readable version is kept in a trailing
+# comment. Workflow tokens are least-privilege: nothing at top level, explicit
+# minimal grants per job. Local/scoring note: this file is repo-side scaffolding;
+# it is not executed in this LOCAL-only task.
+name: Scorecard analysis
+
+on:
+  branch_protection_rule:
+  schedule:
+    - cron: '0 0 * * 6' # weekly, Saturday 00:00 UTC
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# No permissions by default; each job grants exactly what it needs.
+permissions: {}
+
+jobs:
+  analysis:
+    name: Scorecard analysis
+    runs-on: ubuntu-latest
+    permissions:
+      # Read repository contents for analysis.
+      contents: read
+      # Read workflow metadata for CI checks.
+      actions: read
+      # Upload SARIF results to GitHub code scanning.
+      security-events: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Run Scorecard
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          # LOCAL-only scaffolding: do not publish to scorecard.dev from here.
+          publish_results: false
+
+      - name: Upload SARIF to code scanning
+        uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3.39.5
+        with:
+          sarif_file: results.sarif

@@ -37,7 +37,7 @@ for k in "${required[@]}"; do
 done
 
 if ((${#missing[@]})); then
-  printf 'preflight-secrets: missing/placeholder secret(s): %s\n' "$(printf '%s ' "${missing[@]}" | sort -u)" >&2
+  printf 'preflight-secrets: missing or empty required secret(s): %s\n' "$(printf '%s ' "${missing[@]}" | sort -u)" >&2
   exit 1
 fi
 echo "preflight-secrets: ok"

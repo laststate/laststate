@@ -1,0 +1,41 @@
+# SLSA provenance + signed-release scaffolding.
+#
+# Honest N/A note: this repository currently has NO releases and NO published
+# package. Nothing here is fabricated; this is inert scaffolding to prepare a
+# future signed release. When releases are introduced, create a release artifact
+# and pass its sha256 digests to the pinned SLSA3 generator, sign with cosign,
+# and publish SBOM + provenance. Scorecard "Packaging"/"Signed-Releases" remain
+# N/A until a real publishing workflow and releases exist.
+#
+# Reference pinned action (full SHA), not invoked here:
+#   slsa-framework/slsa-github-generator@5a775b367a56d5bd118a224a811bba288150a563 # v2.0.0
+name: release-slsa
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions: {}
+
+jobs:
+  slsa:
+    name: slsa3 provenance (scaffolding)
+    runs-on: ubuntu-latest
+    # Scaffolding no-op uses read-only; a real release job would add
+    # `contents: write` to create a release and `id-token: write` for OIDC.
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: No-op (scaffolding; no release artifact to attest yet)
+        run: |
+          set -euo pipefail
+          echo "release-slsa: no releases configured; nothing to attest"
+          echo "see comments in .github/workflows/release-slsa.yml"

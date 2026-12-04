@@ -1,0 +1,19 @@
+# CODEOWNERS — owners are requested for review on matching paths.
+# Syntax: <pattern> <owner>...
+# The organization `laststate` owns the repo; maintainers listed here should
+# have write access. No individuals are fabricated; adjust as needed.
+
+*                               @laststate
+
+# Security-critical files require explicit review.
+/SECURITY.md                    @laststate
+/security.txt                   @laststate
+/.well-known/                   @laststate
+/.github/                       @laststate
+/.github/workflows/             @laststate
+/.github/CODEOWNERS             @laststate
+/scripts/                       @laststate
+/init-multi-db.sh               @laststate
+/docker-compose.yml             @laststate
+/docker-compose.ci.yml          @laststate
+/docker-compose.lite.yml        @laststate

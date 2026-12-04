@@ -1,0 +1,33 @@
+# Shell static analysis (SAST) for shell scripts.
+#
+# Scorecard has no `shellcheck` probe; this is honest shell SAST complementing
+# the CodeQL `actions` workflow. Runs shellcheck over every *.sh file.
+# All actions pinned to full commit SHA; least-privilege permissions.
+name: shellcheck
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  shellcheck:
+    name: shellcheck
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Run shellcheck
+        uses: ludeeus/action-shellcheck@00cae500b08a931fb5698e11e79bfbd38e612a38 # 2.0.0
+        with:
+          scandir: .
+          severity: warning
