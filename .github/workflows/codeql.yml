@@ -1,0 +1,45 @@
+# CodeQL static analysis.
+#
+# Honesty note: CodeQL does not analyze Shell. This superproject's first-party
+# code is Shell (scripts/*.sh, *.sh) plus GitHub Actions YAML; there is no
+# CodeQL-supported *programming* language in the superproject itself. We enable
+# CodeQL's `actions` language to analyze GitHub Actions workflows. Shell itself
+# is analyzed by the separate `shellcheck` workflow (real shell SAST); see
+# BEST-PRACTICES-EVIDENCE.md. CodeQL-supported languages in the Rust/other
+# git submodules are analyzed in those submodule repositories, not here.
+#
+# All actions pinned to full commit SHA; least-privilege permissions.
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1' # weekly, Monday 06:00 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  analyze:
+    name: Analyze
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3.39.5
+        with:
+          languages: actions
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3.39.5

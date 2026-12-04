@@ -1,0 +1,40 @@
+# Normalize line endings. Shell scripts MUST be LF for shellcheck + shebang.
+* text=auto
+*.sh text eol=lf
+*.bash text eol=lf
+*.bashrc text eol=lf
+*.profile text eol=lf
+
+# YAML / Markdown / config -> LF
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.markdown text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+
+# PowerShell conventionally CRLF
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.psd1 text eol=crlf
+
+# Never treat binaries as text (and never commit them; see .gitignore)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.tar binary
+*.gz binary
+*.bz2 binary
+*.xz binary
+*.7z binary
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.bin binary
+*.wasm binary

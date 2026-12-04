@@ -31,6 +31,76 @@ coverage.out
 out/
 build/
 
+# Committed binaries are not allowed (OpenSSF Scorecard Binary-Artifacts).
+# Never commit compiled artifacts; build in CI. See BEST-PRACTICES-EVIDENCE.md.
+*.exe
+*.dll
+*.so
+*.a
+*.o
+*.obj
+*.lib
+*.dylib
+*.wasm
+*.class
+*.jar
+*.war
+*.ear
+*.pyc
+*.pyo
+*.bin
+*.ko
+*.app
+*.msi
+*.deb
+*.rpm
+*.snap
+*.AppImage
+*.com
+*.sys
+
+# Secrets / key material - never commit.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.pkcs8
+*.jks
+*.keystore
+*.truststore
+*.asc
+*.gpg
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+id_rsa.pub
+id_dsa.pub
+id_ecdsa.pub
+id_ed25519.pub
+secrets/
+.secret/
+*.secret
+*.secrets
+.npmrc
+.pypirc
+.gh-token
+.netrc
+credentials.json
+service-account*.json
+
+# Local caches / temporary
+.cache/
+.tmp/
+tmp/
+temp/
+.sass-cache/
+.eslintcache
+.stylelintcache
+
 # OS / IDE
 .DS_Store
 Thumbs.db

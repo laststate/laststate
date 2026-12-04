@@ -1,0 +1,32 @@
+# SBOM scaffolding: generate a CycloneDX SBOM with syft (anchore/sbom-action).
+# Honest N/A note: this superproject ships no published package/artifact; the
+# SBOM is generated for transparency and attestation prep, not for a release.
+# All actions pinned to full commit SHA; least-privilege permissions.
+name: sbom
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sbom:
+    name: generate SBOM
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Generate CycloneDX SBOM with syft
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          format: cyclonedx-json
+          output-file: sbom/laststate.cyclonedx.json
+          upload-artifact: true
+          artifact-name: laststate-sbom-cyclonedx

@@ -1,0 +1,5 @@
+Contact: https://github.com/laststate/laststate/security/advisories/new
+Expires: 2027-12-04T00:00:00.000Z
+Preferred-Languages: en
+Policy: https://github.com/laststate/laststate/blob/main/SECURITY.md
+Canonical: https://github.com/laststate/laststate/blob/main/.well-known/security.txt
