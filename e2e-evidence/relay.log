@@ -1,0 +1,290 @@
+LAST STATE RELAY ÔÇö streaming mode
+time=2026-12-06T15:42:03.156Z level=INFO msg="request completed" method=GET path=/v1/events status=200 duration=305.857┬Ás
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 0s
+  events=0  pending=0  delivered=0  dead=0  spool=0 B
+  last: 15:41:52 relay started ÔÇö press q to stop
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 1s
+  events=0  pending=0  delivered=0  dead=0  spool=0 B
+  last: 15:41:52 relay started ÔÇö press q to stop
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 2s
+  events=0  pending=0  delivered=0  dead=0  spool=0 B
+  last: 15:41:52 relay started ÔÇö press q to stop
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 3s
+  events=0  pending=0  delivered=0  dead=0  spool=0 B
+  last: 15:41:52 relay started ÔÇö press q to stop
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 4s
+  events=0  pending=0  delivered=0  dead=0  spool=0 B
+  last: 15:41:52 relay started ÔÇö press q to stop
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 5s
+  events=0  pending=0  delivered=0  dead=0  spool=0 B
+  last: 15:41:52 relay started ÔÇö press q to stop
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 6s
+  events=0  pending=0  delivered=0  dead=0  spool=0 B
+  last: 15:41:52 relay started ÔÇö press q to stop
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 7s
+  events=0  pending=0  delivered=0  dead=0  spool=0 B
+  last: 15:41:52 relay started ÔÇö press q to stop
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 8s
+  events=0  pending=0  delivered=0  dead=0  spool=0 B
+  last: 15:41:52 relay started ÔÇö press q to stop
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 9s
+  events=0  pending=0  delivered=0  dead=0  spool=0 B
+  last: 15:41:52 relay started ÔÇö press q to stop
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 10s
+  events=0  pending=0  delivered=0  dead=0  spool=0 B
+  last: 15:42:03 LEP v2 type=1 arch=0 payload=348B
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 11s
+  events=20  pending=1  delivered=1  dead=0  spool=7.3 KB
+  last: 15:42:04 LEP v2 type=1 arch=0 payload=348B
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 12s
+  events=43  pending=3  delivered=19  dead=0  spool=15.8 KB
+  last: 15:42:05 LEP v2 type=1 arch=0 payload=348B
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 13s
+  events=65  pending=0  delivered=40  dead=0  spool=23.9 KB
+  last: 15:42:06 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 14s
+  events=91  pending=26  delivered=48  dead=0  spool=33.4 KB
+  last: 15:42:07 LEP v2 type=1 arch=0 payload=348B
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 15s
+  events=113  pending=18  delivered=65  dead=0  spool=41.5 KB
+  last: 15:42:08 LEP v2 type=1 arch=0 payload=348B
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 16s
+  events=136  pending=6  delivered=95  dead=0  spool=49.9 KB
+  last: 15:42:09 LEP v2 type=1 arch=0 payload=348B
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 17s
+  events=163  pending=33  delivered=95  dead=0  spool=59.9 KB
+  last: 15:42:10 LEP v2 type=1 arch=0 payload=348B
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 18s
+  events=187  pending=14  delivered=130  dead=0  spool=68.7 KB
+  last: 15:42:11 LEP v2 type=1 arch=0 payload=348B
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 19s
+  events=214  pending=41  delivered=130  dead=0  spool=78.6 KB
+  last: 15:42:12 LEP v2 type=1 arch=0 payload=348B
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 20s
+  events=240  pending=16  delivered=173  dead=0  spool=88.1 KB
+  last: 15:42:13 LEP v2 type=1 arch=0 payload=348B
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 21s
+  events=267  pending=43  delivered=173  dead=0  spool=98.0 KB
+  last: 15:42:14 LEP v2 type=1 arch=0 payload=348B
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 22s
+  events=292  pending=3  delivered=224  dead=0  spool=107.2 KB
+  last: 15:42:15 LEP v2 type=1 arch=0 payload=348B
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 23s
+  events=321  pending=32  delivered=224  dead=0  spool=117.9 KB
+  last: 15:42:16 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 24s
+  events=347  pending=58  delivered=258  dead=0  spool=127.4 KB
+  last: 15:42:17 LEP v2 type=1 arch=0 payload=348B
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 25s
+  events=384  pending=14  delivered=289  dead=0  spool=141.0 KB
+  last: 15:42:18 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 26s
+  events=398  pending=28  delivered=339  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 27s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 28s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 29s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 30s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 31s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 32s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 33s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 34s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 35s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 36s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 37s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 38s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 39s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 40s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 41s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 42s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 43s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 44s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 45s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 46s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
+
+LAST STATE RELAY ┬À e2e-relay ÔÇö uptime 47s
+  events=398  pending=0  delivered=398  dead=0  spool=146.1 KB
+  last: 15:42:19 accepted HTTP 200
+  sources
+    - tcp-cobs (tcp) [UP]
