@@ -55,4 +55,4 @@ jobs:
           # Honest live harness entrypoint (runs when relay/trace submodules + docker are available):
           #   docker compose -f laststate/docker-compose.e2e.yml up -d --build
           #   python laststate/scripts/lep-v2-e2e-live.py --relay-tcp 127.0.0.1:8385 --relay-admin 127.0.0.1:8383 \
-          #     --admin-token e2e-admin-token --n 1000 --v1 200 --pg-container lep-v2-e2e-postgres-1 --evidence-dir e2e-evidence
+          #     --n 1000 --v1 200 --pg-container lep-v2-e2e-postgres-1 --evidence-dir e2e-evidence
