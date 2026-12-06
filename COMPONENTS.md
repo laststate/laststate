@@ -11,6 +11,9 @@ booted and smoke-tested against.
 | billing-service | https://github.com/laststate/billing-service.git| `31e371bf13fc882163d5f133199357d101593e27` | v0.2.0-10-g31e371b |
 | simulator       | https://github.com/laststate/simulator.git      | `42cb2ac982a8660de2158f835cbe03819a6935d5` | v0.1.0-7-g42cb2ac  |
 
+**Latch (product):** not a submodule here. Reference pinned at tag
+`v2.0.0-rc.1` (LEP v2 product wire). See `docs/compatibility.md`.
+
 Verify with `git submodule status`. To move to newer upstream work, run
 `scripts/update.sh` (or `scripts/update.ps1`), boot the stack, run the smoke
 checks, then commit the new gitlinks together with this file.
