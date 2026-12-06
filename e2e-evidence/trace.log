@@ -1,0 +1,6 @@
+{"time":"2026-12-06T15:41:52.371044754Z","level":"WARN","msg":"config validation warning","field":"DatabaseURL","msg":"sslmode=disable detected in DatabaseURL ÔÇö TLS encryption is not enabled"}
+{"time":"2026-12-06T15:41:55.197894641Z","level":"INFO","msg":"bootstrap complete","organization":"default","project":"default","ingest_token_prefix":"e2e-ingest-tÔÇª","ingest_token_file":"/data/bootstrap-token.txt"}
+{"time":"2026-12-06T15:41:55.253051861Z","level":"INFO","msg":"admin user created","email":"admin@laststate.local","password_file":"/data/bootstrap-admin.txt","password_len":14}
+{"time":"2026-12-06T15:41:55.253161069Z","level":"INFO","msg":"workers started","n":2,"queue":"postgres"}
+{"time":"2026-12-06T15:41:55.253268597Z","level":"WARN","msg":"insecure default detected","warning":"database sslmode=disable ÔÇö connections are unencrypted"}
+{"time":"2026-12-06T15:41:55.254431429Z","level":"INFO","msg":"listening","addr":":8080","public_url":"http://localhost:8080","open_ui":false,"mode":"all","deployment":"enterprise","billing_enabled":true,"s3":false,"oidc":false,"queue":"postgres"}

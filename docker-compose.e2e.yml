@@ -1,0 +1,73 @@
+name: lep-v2-e2e
+# Live relay + trace stack for the LEP v2 E2E gate (scripts/lep-v2-e2e-live.py).
+# relay + trace are submodules; in CI they are checked out (pins updated in
+# item 4). Built from source; no published images required. No minio: trace
+# uses local object storage. Not hardware-tested.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: laststate
+      POSTGRES_PASSWORD: e2e-pass
+      POSTGRES_DB: trace
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U laststate -d trace"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  trace:
+    build: { context: ./trace, dockerfile: Dockerfile }
+    environment:
+      TRACE_MODE: all
+      TRACE_QUEUE: postgres
+      TRACE_DATABASE_URL: postgres://laststate:e2e-pass@postgres:5432/trace?sslmode=disable
+      TRACE_OBJECT_DIR: /data/objects
+      TRACE_WEB_DIR: /app/web/dist
+      TRACE_BOOTSTRAP: "true"
+      TRACE_BOOTSTRAP_TOKEN: e2e-ingest-token
+      TRACE_ADMIN_EMAIL: admin@laststate.local
+      TRACE_ADMIN_PASSWORD: e2e-admin-pass
+      TRACE_ENV: production
+      TRACE_PUBLIC_URL: http://localhost:8080
+      TRACE_S3_ENDPOINT: ""
+      TRACE_S3_BUCKET: trace
+      TRACE_S3_REGION: us-east-1
+      TRACE_S3_ACCESS_KEY: ""
+      TRACE_S3_SECRET_KEY: e2e-dummy-secret-key
+      TRACE_JWT_SECRET: e2e-jwt-secret-e2e-jwt-secret-e2e
+      TRACE_SECRETS_KEY: "0000000000000000000000000000000000000000000000000000000000000001"
+      TRACE_RATE_LIMIT_PER_MIN: "100000"
+      TRACE_RATE_LIMIT_PER_IP: "100000"
+      PUBLIC_API_RATE_LIMIT: "100000"
+      TRACE_METRICS_ENABLED: "true"
+      CHAOS_ENABLED: "false"
+      PUBLIC_CRASH_API: "false"
+    ports: ["8080:8080"]
+    depends_on: { postgres: { condition: service_healthy } }
+    volumes: [tracedata:/data]
+
+  relay:
+    build: { context: ./relay, dockerfile: Dockerfile }
+    environment:
+      RELAY_DATA_DIR: /var/lib/laststate
+      RELAY_LOG_LEVEL: debug
+      LASTSTATE_INGEST_TOKEN: e2e-ingest-token
+      LASTSTATE_ADMIN_TOKEN: e2e-admin-token
+      LASTSTATE_COMPANY_TOKEN: e2e-ingest-token
+      BILLING_URL: http://127.0.0.1:1
+    volumes:
+      - relay-data:/var/lib/laststate
+      - ./relay.e2e.yaml:/etc/laststate/relay.yaml:ro
+    ports:
+      - "8383:8383"
+      - "8384:8384"
+      - "8385:8385"
+      - "9467:9467"
+    depends_on: [trace]
+
+volumes:
+  pgdata:
+  tracedata:
+  relay-data:

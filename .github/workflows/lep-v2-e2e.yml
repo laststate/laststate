@@ -49,6 +49,25 @@ jobs:
         run: |
           python laststate/scripts/lep-v2-e2e.py 1000
           python protocol/conformance/runner/run.py
-      - name: Runtime relay+trace E2E (fails closed)
+      - name: Runtime relay+trace E2E (LIVE; fails closed)
         run: |
-          echo "::notice:: Full relay+trace runtime E2E requires a live relay+trace instance; see relay/docs/v1-release-gate.md. Codec+conformance gate above is mandatory."
+          set -euo pipefail
+          docker compose -f laststate/docker-compose.e2e.yml up -d --build
+          trap 'docker compose -f laststate/docker-compose.e2e.yml logs --no-color > /tmp/e2e-compose.log 2>&1; docker compose -f laststate/docker-compose.e2e.yml down -v || true' EXIT
+          # wait for relay readiness
+          for i in $(seq 1 60); do
+            if curl -fsS -H "Authorization: Bearer e2e-admin-token" http://127.0.0.1:8383/health >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          mkdir -p e2e-evidence
+          python laststate/scripts/lep-v2-e2e-live.py \
+            --relay-tcp 127.0.0.1:8385 --relay-admin 127.0.0.1:8383 \
+            --admin-token e2e-admin-token --n 1000 --v1 200 \
+            --pg-container lep-v2-e2e-postgres-1 --pg-user laststate --pg-db trace \
+            --evidence-dir e2e-evidence
+      - name: Upload E2E evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f4a1ab0118c0fc18544189f2975 # v4
+        with:
+          name: lep-v2-live-e2e-evidence
+          path: e2e-evidence/
