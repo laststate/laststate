@@ -1,7 +1,6 @@
-# SBOM scaffolding: generate a CycloneDX SBOM with syft (anchore/sbom-action).
-# Honest N/A note: this superproject ships no published package/artifact; the
-# SBOM is generated for transparency and attestation prep, not for a release.
-# All actions pinned to full commit SHA; least-privilege permissions.
+# Generate a CycloneDX SBOM of the superproject files with syft, for
+# transparency and dependency inventory. Component SBOMs live in the component
+# repositories. All actions pinned to a full commit SHA; least-privilege.
 name: sbom
 
 on:
@@ -30,3 +29,11 @@ jobs:
           output-file: sbom/laststate.cyclonedx.json
           upload-artifact: true
           artifact-name: laststate-sbom-cyclonedx
+
+      - name: Generate SPDX SBOM with syft
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          format: spdx-json
+          output-file: sbom/laststate.spdx.json
+          upload-artifact: true
+          artifact-name: laststate-sbom-spdx
