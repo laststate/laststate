@@ -4,9 +4,8 @@
 # code is Shell (scripts/*.sh, *.sh) plus GitHub Actions YAML; there is no
 # CodeQL-supported *programming* language in the superproject itself. We enable
 # CodeQL's `actions` language to analyze GitHub Actions workflows. Shell itself
-# is analyzed by the separate `shellcheck` workflow (real shell SAST); see
-# BEST-PRACTICES-EVIDENCE.md. CodeQL-supported languages in the Rust/other
-# git submodules are analyzed in those submodule repositories, not here.
+# is analyzed by the separate `shellcheck` workflow. CodeQL-supported languages
+# in the Rust/other git submodules are analyzed in those repositories, not here.
 #
 # All actions pinned to full commit SHA; least-privilege permissions.
 name: CodeQL

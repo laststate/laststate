@@ -2,6 +2,12 @@
 
 Self-hosted LastState stack. One repository, one command, no account.
 
+This repository is the assembly point, not where components are developed. It
+holds the Compose files, scripts and pinned gitlinks; the actual source lives in
+the component repositories and is pulled in as submodules. Work on a component
+in its own repository, then bump its pin here once the stack has been booted
+and smoke-tested.
+
 ```bash
 git clone https://github.com/laststate/laststate.git
 cd laststate

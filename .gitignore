@@ -31,8 +31,7 @@ coverage.out
 out/
 build/
 
-# Committed binaries are not allowed (OpenSSF Scorecard Binary-Artifacts).
-# Never commit compiled artifacts; build in CI. See BEST-PRACTICES-EVIDENCE.md.
+# Never commit compiled artifacts; build them in CI.
 *.exe
 *.dll
 *.so
@@ -108,6 +107,9 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Generated SBOMs are uploaded as CI artifacts, not committed.
+sbom/*.json
 
 # Tooling caches
 .mypy_cache/

@@ -4,8 +4,7 @@
 # schedule, and on branch-protection changes. All actions are pinned to a full
 # 40-character commit SHA; the human-readable version is kept in a trailing
 # comment. Workflow tokens are least-privilege: nothing at top level, explicit
-# minimal grants per job. Local/scoring note: this file is repo-side scaffolding;
-# it is not executed in this LOCAL-only task.
+# minimal grants per job.
 name: Scorecard analysis
 
 on:
@@ -42,7 +41,6 @@ jobs:
           results_file: results.sarif
           results_format: sarif
           repo_token: ${{ secrets.GH_TOKEN }}
-          # LOCAL-only scaffolding: do not publish to scorecard.dev from here.
           publish_results: false
 
       - name: Upload SARIF to code scanning
